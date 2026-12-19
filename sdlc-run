@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Thin launcher for the sdlc harness. Runs from anywhere: it resolves the
+# workspace root from this script's own location, so `.claude/agents` and the
+# `sdlc` package are always found. It runs the package by path (not `-m`) so a
+# directory named `sdlc` in the caller's cwd can never shadow the harness.
+#
+#   ./sdlc-run task "add a password-reset flow" --project ~/dev/app
+#
+# Put this on your PATH (or symlink it) to run `sdlc-run ...` from any directory.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+export SDLC_ROOT="$ROOT"
+exec python3 "$ROOT/sdlc/run.py" "$@"
